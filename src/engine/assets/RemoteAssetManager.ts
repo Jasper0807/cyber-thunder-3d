@@ -232,15 +232,21 @@ export class RemoteAssetManager {
             entry.rotationOffset[2] || 0,
           )
 
-          if (entry.emissiveIntensity !== undefined) {
-            model.traverse((obj) => {
-              if (obj instanceof THREE.Mesh && obj.material instanceof THREE.MeshStandardMaterial) {
-                if (obj.material.emissiveIntensity > 0 || obj.material.emissiveMap) {
-                  obj.material.emissiveIntensity = entry.emissiveIntensity!
-                }
+          model.traverse((obj) => {
+            if (obj.name === 'overdrive_wings') {
+              obj.visible = false
+              obj.scale.set(0.01, 1, 1)
+            }
+            if (
+              entry.emissiveIntensity !== undefined &&
+              obj instanceof THREE.Mesh &&
+              obj.material instanceof THREE.MeshStandardMaterial
+            ) {
+              if (obj.material.emissiveIntensity > 0 || obj.material.emissiveMap) {
+                obj.material.emissiveIntensity = entry.emissiveIntensity
               }
-            })
-          }
+            }
+          })
           wrapper.add(model)
           resolve(wrapper)
         },

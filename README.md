@@ -2,9 +2,10 @@
 
 网页版赛博朋克第三人称 3D 追尾轨道空战射击游戏（Vite + TypeScript + 原生 Three.js 独立引擎层 + React 19 / Tailwind CSS 4 UI 层）。
 
-## 在线仓库与远程资产架构
-- **游戏源码仓库**：`https://github.com/Jasper0807/cyber-thunder-3d`
-- **独立公开远程资产仓库**：`https://github.com/Jasper0807/cyber-thunder-3d-assets`
+## 在线试玩与远程资产架构
+- **在线公网试玩（GitHub Pages）**：https://jasper0807.github.io/cyber-thunder-3d/
+- **游戏源码仓库**：https://github.com/Jasper0807/cyber-thunder-3d
+- **独立公开远程资产仓库**：https://github.com/Jasper0807/cyber-thunder-3d-assets
 - **零本地存储策略**：所有 `.glb` 3D 模型与音轨均托管于上述 GitHub 公开仓库，运行时通过 **jsDelivr CDN（主通道）+ GitHub Raw（备用通道）** 使用 `fetch(..., { cache: 'no-store' })` 流式拉取至易失运行内存，不占用本地磁盘、IndexedDB 或 CacheStorage，退出章节自动释放 GPU 显存。
 
 ## 已交付核心功能（M1 + M2 + M3 全量完成）

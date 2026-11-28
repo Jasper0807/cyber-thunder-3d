@@ -5,6 +5,7 @@ import {
   Database,
   Infinity as InfinityIcon,
   Lock,
+  Maximize2,
   Play,
   Shield,
   Sliders,
@@ -78,6 +79,14 @@ export function HangarOverlay({
     const next = !profile.settings.muted
     updateSettings({ muted: next })
     engine?.audio.setMuted(next)
+  }
+
+  const handleToggleFullscreen = () => {
+    if (!document.fullscreenElement) {
+      void document.documentElement.requestFullscreen?.()
+    } else {
+      void document.exitFullscreen?.()
+    }
   }
 
   const handleLaunch = () => {
@@ -163,6 +172,16 @@ export function HangarOverlay({
               </button>
             ))}
           </div>
+
+          <button
+            type="button"
+            onClick={handleToggleFullscreen}
+            aria-label="切换全屏"
+            title="切换全屏"
+            className="cyber-btn-ghost flex h-8 w-8 cursor-pointer items-center justify-center"
+          >
+            <Maximize2 className="h-3.5 w-3.5 text-[#00f0ff]" />
+          </button>
 
           <button
             id="btn-toggle-mute-hangar"
