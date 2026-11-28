@@ -269,7 +269,7 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
   githubConfig: {
     owner: 'Jasper0807',
     repo: 'cyber-thunder-3d-assets',
-    branch: 'main',
+    branch: 'v2.0-quaternius',
     cdnTemplate: 'https://cdn.jsdelivr.net/gh/{owner}/{repo}@{branch}/{path}',
     rawFallbackTemplate: 'https://raw.githubusercontent.com/{owner}/{repo}/{branch}/{path}',
   },

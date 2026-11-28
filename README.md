@@ -5,7 +5,8 @@
 ## 在线试玩与远程资产架构
 - **在线公网试玩（GitHub Pages）**：https://jasper0807.github.io/cyber-thunder-3d/
 - **游戏源码仓库**：https://github.com/Jasper0807/cyber-thunder-3d
-- **独立公开远程资产仓库**：https://github.com/Jasper0807/cyber-thunder-3d-assets
+- **独立公开远程资产仓库**：https://github.com/Jasper0807/cyber-thunder-3d-assets （标签 `v2.0-quaternius`）
+- **3D 战机 / 敌机 / Boss 模型来源**：全部 11 套 `.glb` 均采用开源 **Quaternius — Ultimate Spaceships Pack（CC0 1.0 公共领域）** 经赛博霓虹自发光贴图增强与标准挂点注入后托管于上述仓库。
 - **零本地存储策略**：所有 `.glb` 3D 模型与音轨均托管于上述 GitHub 公开仓库，运行时通过 **jsDelivr CDN（主通道）+ GitHub Raw（备用通道）** 使用 `fetch(..., { cache: 'no-store' })` 流式拉取至易失运行内存，不占用本地磁盘、IndexedDB 或 CacheStorage，退出章节自动释放 GPU 显存。
 
 ## 已交付核心功能（M1 + M2 + M3 全量完成）

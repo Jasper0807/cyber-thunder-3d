@@ -214,9 +214,148 @@ export class RemoteAssetManager {
     }
   }
 
+  private augmentExternalCyberSockets(key: string, wrapper: THREE.Group): void {
+    const sockets = extractModelSockets(wrapper)
+
+    // 1. Player Ships: attach plasma thruster jets & hidden Overdrive holographic energy wings
+    if (key.startsWith('ship_')) {
+      const thrusterColor =
+        key === 'ship_iron_hammer' ? 0xffb800 : key === 'ship_ghost_wasp' ? 0x00f59b : 0x00f0ff
+      const wingColor =
+        key === 'ship_iron_hammer' ? 0xffb800 : key === 'ship_ghost_wasp' ? 0xc04dff : 0xff1e6e
+
+      for (const thruster of sockets.thrusters) {
+        if (thruster.children.length === 0) {
+          const cone = new THREE.Mesh(
+            new THREE.ConeGeometry(0.18, 1.15, 10),
+            new THREE.MeshBasicMaterial({
+              color: thrusterColor,
+              transparent: true,
+              opacity: 0.88,
+            }),
+          )
+          cone.rotation.x = Math.PI / 2
+          cone.position.z = 0.55
+          thruster.add(cone)
+        }
+      }
+
+      if (!sockets.overdriveWings) {
+        const overdriveWings = new THREE.Group()
+        overdriveWings.name = 'overdrive_wings'
+        const mat = new THREE.MeshBasicMaterial({
+          color: wingColor,
+          transparent: true,
+          opacity: 0.72,
+          side: THREE.DoubleSide,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        })
+        for (const side of [-1, 1]) {
+          const wing = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.15), mat)
+          wing.rotation.x = -Math.PI / 2
+          wing.rotation.z = side * 0.22
+          wing.position.set(side * 3.1, 0.08, 0.35)
+          overdriveWings.add(wing)
+        }
+        overdriveWings.visible = false
+        overdriveWings.scale.set(0.01, 1, 1)
+        wrapper.add(overdriveWings)
+      }
+    }
+
+    // 2. Bastion Gunship: attach translucent cyan wireframe shield shell
+    if (key === 'enemy_bastion' && !wrapper.getObjectByName('enemy_shield_shell')) {
+      const shell = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(2.55, 1),
+        new THREE.MeshBasicMaterial({
+          color: 0x00d9ff,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.36,
+        }),
+      )
+      shell.name = 'enemy_shield_shell'
+      wrapper.add(shell)
+    }
+
+    // 3. Capital Bosses: mount glowing destructible cyber weakpoint modules onto empty weakpoint_* sockets
+    if (key.startsWith('boss_')) {
+      const isVx = key === 'boss_phantom_vx'
+      const isOmega = key === 'boss_omega_core'
+      const primaryHex = isVx ? 0xc04dff : isOmega ? 0xff1e4d : 0xffb800
+      const accentHex = isVx ? 0x00f59b : isOmega ? 0xe0f7ff : 0x00f0ff
+
+      const leftNode = sockets.weakpoints.get('weakpoint_left_gun')
+      if (leftNode && leftNode.children.length === 0) {
+        const pod = new THREE.Mesh(
+          new THREE.OctahedronGeometry(1.5, 1),
+          new THREE.MeshStandardMaterial({
+            color: primaryHex,
+            emissive: primaryHex,
+            emissiveIntensity: 2.0,
+          }),
+        )
+        const ring = new THREE.Mesh(
+          new THREE.TorusGeometry(2.1, 0.14, 8, 20),
+          new THREE.MeshStandardMaterial({
+            color: accentHex,
+            emissive: accentHex,
+            emissiveIntensity: 1.8,
+          }),
+        )
+        leftNode.add(pod, ring)
+      }
+
+      const rightNode = sockets.weakpoints.get('weakpoint_right_pod')
+      if (rightNode && rightNode.children.length === 0) {
+        const pod = new THREE.Mesh(
+          new THREE.OctahedronGeometry(1.5, 1),
+          new THREE.MeshStandardMaterial({
+            color: 0xff2a54,
+            emissive: 0xff2a54,
+            emissiveIntensity: 2.0,
+          }),
+        )
+        const ring = new THREE.Mesh(
+          new THREE.TorusGeometry(2.1, 0.14, 8, 20),
+          new THREE.MeshStandardMaterial({
+            color: primaryHex,
+            emissive: primaryHex,
+            emissiveIntensity: 1.8,
+          }),
+        )
+        rightNode.add(pod, ring)
+      }
+
+      const coreNode = sockets.weakpoints.get('weakpoint_core')
+      if (coreNode && coreNode.children.length === 0) {
+        const orb = new THREE.Mesh(
+          new THREE.IcosahedronGeometry(1.75, 1),
+          new THREE.MeshStandardMaterial({
+            color: 0xff1e4d,
+            emissive: 0xff1e4d,
+            emissiveIntensity: 2.3,
+          }),
+        )
+        const halo = new THREE.Mesh(
+          new THREE.TorusGeometry(2.55, 0.16, 8, 28),
+          new THREE.MeshStandardMaterial({
+            color: accentHex,
+            emissive: accentHex,
+            emissiveIntensity: 2.0,
+          }),
+        )
+        halo.name = 'boss_core_ring'
+        coreNode.add(orb, halo)
+      }
+    }
+  }
+
   private async parseGlbBuffer(
     buffer: ArrayBuffer,
     entry: ModelAssetManifestEntry,
+    key: string,
   ): Promise<THREE.Group> {
     return new Promise((resolve, reject) => {
       this.gltfLoader.parse(
@@ -248,6 +387,7 @@ export class RemoteAssetManager {
             }
           })
           wrapper.add(model)
+          this.augmentExternalCyberSockets(key, wrapper)
           resolve(wrapper)
         },
         (err) => reject(err),
@@ -293,8 +433,8 @@ export class RemoteAssetManager {
     let lastErr = '远程路径未配置'
     for (const candidate of candidates) {
       try {
-        const buffer = await this.fetchArrayBufferNoStore(candidate.url, 4200)
-        const parsed = await this.parseGlbBuffer(buffer, entry)
+        const buffer = await this.fetchArrayBufferNoStore(candidate.url, 7000)
+        const parsed = await this.parseGlbBuffer(buffer, entry, key)
         const cached: CachedModelPrototype = {
           scene: parsed,
           source: candidate.source,
