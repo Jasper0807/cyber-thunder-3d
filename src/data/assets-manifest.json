@@ -1,0 +1,146 @@
+{
+  "version": "1.2.0",
+  "storagePolicy": "memory-only",
+  "github": {
+    "owner": "Jasper0807",
+    "repo": "cyber-thunder-3d-assets",
+    "branch": "main",
+    "cdnTemplate": "https://cdn.jsdelivr.net/gh/{owner}/{repo}@{branch}/{path}",
+    "rawFallbackTemplate": "https://raw.githubusercontent.com/{owner}/{repo}/{branch}/{path}"
+  },
+  "dracoDecoderPath": "https://www.gstatic.com/draco/versioned/decoders/1.5.7/",
+  "models": {
+    "ship_neon_falcon": {
+      "label": "霓虹隼 MK-IV (玩家战机)",
+      "path": "models/ships/neon_falcon.glb",
+      "fallback": "procedural_ship_falcon",
+      "scale": 1.0,
+      "rotationOffset": [0, 0, 0],
+      "emissiveIntensity": 1.4
+    },
+    "ship_iron_hammer": {
+      "label": "铁幕重锤 TITAN (玩家战机)",
+      "path": "models/ships/iron_hammer.glb",
+      "fallback": "procedural_ship_hammer",
+      "scale": 1.0,
+      "rotationOffset": [0, 0, 0],
+      "emissiveIntensity": 1.35
+    },
+    "ship_ghost_wasp": {
+      "label": "幽灵蜂 PHANTOM (玩家战机)",
+      "path": "models/ships/ghost_wasp.glb",
+      "fallback": "procedural_ship_wasp",
+      "scale": 1.0,
+      "rotationOffset": [0, 0, 0],
+      "emissiveIntensity": 1.45
+    },
+    "wingman_drone": {
+      "label": "赛博伴飞僚机 (Drone)",
+      "path": "models/ships/wingman_drone.glb",
+      "fallback": "procedural_wingman",
+      "scale": 1.0,
+      "rotationOffset": [0, 0, 0],
+      "emissiveIntensity": 1.5
+    },
+    "enemy_wasp": {
+      "label": "蜂刺截击机 (Wasp)",
+      "path": "models/enemies/wasp.glb",
+      "fallback": "procedural_enemy_wasp",
+      "scale": 1.0,
+      "rotationOffset": [0, 0, 0],
+      "emissiveIntensity": 1.3
+    },
+    "enemy_bastion": {
+      "label": "壁垒护盾炮艇 (Bastion)",
+      "path": "models/enemies/bastion.glb",
+      "fallback": "procedural_enemy_bastion",
+      "scale": 1.0,
+      "rotationOffset": [0, 0, 0],
+      "emissiveIntensity": 1.3
+    },
+    "enemy_sniper": {
+      "label": "幽影激光狙击机 (Sniper)",
+      "path": "models/enemies/sniper.glb",
+      "fallback": "procedural_enemy_sniper",
+      "scale": 1.0,
+      "rotationOffset": [0, 0, 0],
+      "emissiveIntensity": 1.4
+    },
+    "enemy_seeker": {
+      "label": "过载自爆无人机 (Seeker)",
+      "path": "models/enemies/seeker.glb",
+      "fallback": "procedural_enemy_seeker",
+      "scale": 1.0,
+      "rotationOffset": [0, 0, 0],
+      "emissiveIntensity": 1.5
+    },
+    "boss_colossus_k09": {
+      "label": "巨像哨兵 · K-09 (第1章 Boss)",
+      "path": "models/bosses/colossus_k09.glb",
+      "fallback": "procedural_boss_k09",
+      "scale": 1.0,
+      "rotationOffset": [0, 0, 0],
+      "emissiveIntensity": 1.45
+    },
+    "boss_phantom_vx": {
+      "label": "幻影织网者 · VX (第2章 Boss)",
+      "path": "models/bosses/phantom_vx.glb",
+      "fallback": "procedural_boss_vx",
+      "scale": 1.0,
+      "rotationOffset": [0, 0, 0],
+      "emissiveIntensity": 1.5
+    },
+    "boss_omega_core": {
+      "label": "天幕主脑 · OMEGA (第3章终极 Boss)",
+      "path": "models/bosses/omega_core.glb",
+      "fallback": "procedural_boss_omega",
+      "scale": 1.0,
+      "rotationOffset": [0, 0, 0],
+      "emissiveIntensity": 1.55
+    }
+  },
+  "audio": {
+    "bgm_ch1": {
+      "label": "第1章 BGM · 霓虹雨夜",
+      "path": "audio/bgm/neon_canyon.mp3",
+      "fallback": "synth_bgm_ch1",
+      "loop": true,
+      "volume": 0.55
+    },
+    "bgm_ch2": {
+      "label": "第2章 BGM · 数据高速",
+      "path": "audio/bgm/data_highway.mp3",
+      "fallback": "synth_bgm_ch2",
+      "loop": true,
+      "volume": 0.55
+    },
+    "bgm_ch3": {
+      "label": "第3章 BGM · 核心突袭",
+      "path": "audio/bgm/omega_core.mp3",
+      "fallback": "synth_bgm_ch3",
+      "loop": true,
+      "volume": 0.58
+    },
+    "bgm_boss": {
+      "label": "Boss 战 BGM · 机械觉醒",
+      "path": "audio/bgm/boss_theme.mp3",
+      "fallback": "synth_bgm_boss",
+      "loop": true,
+      "volume": 0.62
+    },
+    "sfx_laser": {
+      "label": "主炮等离子发射音效",
+      "path": "audio/sfx/laser.mp3",
+      "fallback": "synth_sfx_laser",
+      "loop": false,
+      "volume": 0.35
+    },
+    "sfx_explosion": {
+      "label": "机甲爆破音效",
+      "path": "audio/sfx/explosion.mp3",
+      "fallback": "synth_sfx_explosion",
+      "loop": false,
+      "volume": 0.5
+    }
+  }
+}
